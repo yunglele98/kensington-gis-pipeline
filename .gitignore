@@ -1,29 +1,72 @@
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.eggs/
-dist/
+*$py.class
+*.so
+.Python
 build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
 # Virtual environments
-.venv/
 venv/
+ENV/
 env/
+.venv
 
-# Test / coverage
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Generated outputs (not source)
-maps/
-maps_arcpy/
-*.pdf
-schema.json
-
-# Editor
+# IDE
 .vscode/
 .idea/
 *.swp
-*.sql
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Flask
+instance/
+.webassets-cache
+
+# Database locks
+*.lock
+*.sr.lock
+
+# Large files (data)
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Temporary files
+.tmp/
+*.tmp
+*~
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# Environment files
+.env
+.env.local
+.env.*.local

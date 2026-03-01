@@ -1,266 +1,188 @@
-# gis-codegen
+# Kensington-Chinatown GIS Pipeline
 
-Generate ready-to-run GIS scripts and project files from a PostGIS database schema.
+A comprehensive spatial data pipeline for Kensington Market and Chinatown, Toronto. Transforms raw GIS data into an interactive web interface with analytics, mapping, and export capabilities.
 
-Connects to PostGIS, extracts spatial layer metadata, and writes scripts or project
-files for eight GIS platforms — or reads an Excel map catalogue and writes one script
-per map entry with auto-selected symbology. A browser-based web UI is also included.
-
----
-
-## Templates generated
-
-| Command | Output |
-|---|---|
-| `gis-codegen --platform pyqgis` | PyQGIS standalone script |
-| `gis-codegen --platform arcpy` | ArcPy / ArcGIS Pro script |
-| `gis-codegen --platform folium` | Folium / Leaflet HTML map |
-| `gis-codegen --platform kepler` | Kepler.gl HTML map |
-| `gis-codegen --platform deck` | pydeck / deck.gl HTML map |
-| `gis-codegen --platform export` | GeoPackage export script |
-| `gis-codegen --platform qgs` | QGIS project file (`.qgs`) — open directly in QGIS |
-| `gis-codegen --platform pyt` | ArcGIS Python Toolbox (`.pyt`) — open in ArcGIS Pro |
-| `gis-catalogue --platform pyqgis` | One PyQGIS script per catalogue map |
-| `gis-catalogue --platform arcpy` | One ArcPy script per catalogue map |
+**Status:** ✅ Complete (Phases 1-6)
+**Live Demo:** http://localhost:5000 (local)
+**CRS:** EPSG:2952 (NAD83 Ontario MTM Zone 10)
+**Data:** 13.8M+ features across 75 spatial tables
 
 ---
 
-## Prerequisites
+## 📊 Project Overview
 
-- Python 3.10+
-- A running PostGIS database (for live extraction)
-- `PGPASSWORD` environment variable set before any command
+### Phase 1: Reprojection ✅
+- 75 shapefiles reprojected from WGS84 to EPSG:2952
+- Output: 12 GB in `02_WORKING/01_MTM10_STAGED_SHP/`
+
+### Phase 2: SQLite Migration ✅
+- 75 spatial tables in KENSINGTON_PROD.sqlite
+- 13.8M+ records with WKT geometry
+- Database size: 11.57 GB
+
+### Phase 3: Analytical Views ✅
+- 6 SQL views with sub-100ms query performance
+
+### Phase 4: BI Dashboard ✅
+- Interactive Plotly charts
+- Standalone HTML report (14 KB)
+
+### Phase 5: Web Interface ✅
+- Flask web app (dashboard, data browser, map, analytics)
+- 4 interactive pages, responsive design
+
+### Phase 6: Data Exports ✅
+- CSV, GeoJSON, Shapefile exports
+- API endpoints for programmatic access
 
 ---
 
-## Installation
+## 🚀 Quick Start
 
 ```bash
-# Core package (PyQGIS, ArcPy, QGS, PYT templates):
-pip install -e .
+# Clone & setup
+git clone https://github.com/yunglele98/kensington-gis-pipeline.git
+cd kensington-gis-pipeline
+pip install -r requirements.txt
 
-# With web mapping extras (Folium, Kepler.gl, pydeck):
-pip install -e ".[web]"
+# Run web app
+python app.py
 
-# With web UI (Flask):
-pip install -e ".[server]"
-
-# With dev tools (pytest, coverage, openpyxl):
-pip install -e ".[dev]"
-
-# With PostGIS integration tests (requires Docker):
-pip install -e ".[integration]"
+# Open http://localhost:5000
 ```
 
 ---
 
-## Quick start
+## 📁 Project Structure
+
+```
+kensington-gis-pipeline/
+├── app.py                          # Flask web app (330+ lines)
+├── generate_dashboard.py           # Plotly dashboard
+├── reproject_to_mtm10.py          # Reprojection (Phase 1)
+├── requirements.txt                # Dependencies
+├── README.md                       # This file
+├── LICENSE                         # MIT
+├── docs/                          # Documentation
+├── tests/                         # Testing guidelines
+└── 02_WORKING/                    # Data & outputs
+    ├── 01_MTM10_STAGED_SHP/      # Phase 1 (12 GB)
+    ├── 04_SQL_DATABASE/          # Database
+    └── 05_ANALYSIS_OUTPUTS/      # Dashboard
+```
+
+---
+
+## 🌐 Web Interface
+
+| Page | URL | Features |
+|------|-----|----------|
+| **Dashboard** | `/` | Plotly charts, stats |
+| **Data Browser** | `/data` | Table explorer, exports |
+| **Map View** | `/map` | Interactive Leaflet map |
+| **Analytics** | `/analytics` | Detailed analysis |
+
+---
+
+## 📤 Data Exports
+
+**CSV** — All tables, up to 10k rows
+```
+GET /export/csv/<table_name>?limit=5000
+```
+
+**GeoJSON** — Spatial tables with geometry
+```
+GET /export/geojson/<table_name>?limit=1000
+```
+
+**Shapefile** — ESRI format (zipped)
+```
+GET /export/shapefile/<table_name>?limit=500
+```
+
+---
+
+## 📊 Database
+
+**Location:** `02_WORKING/04_SQL_DATABASE/KENSINGTON_PROD.sqlite`
+
+**Tables:** 75 spatial tables
+**Views:** 6 analytical views
+**Features:** 13.8M+ records
+**CRS:** EPSG:2952 (NAD83 Ontario MTM Zone 10)
+**Size:** 11.57 GB
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend:** Flask 3.0+
+- **Data:** SQLite, Pandas, GeoPandas
+- **Viz:** Plotly, Leaflet.js
+- **Geometry:** WKT, GeoJSON, Shapefile
+- **CRS:** EPSG:2952
+
+---
+
+## 📈 Key Statistics
+
+| Metric | Value |
+|--------|-------|
+| Total Features | 13.8M+ |
+| Spatial Tables | 75 |
+| Views | 6 |
+| Database Size | 11.57 GB |
+| Buildings | 3.06M |
+| Road Segments | 1.51M |
+| Land Use Features | 379K |
+
+---
+
+## 🔧 Development
 
 ```bash
-# 1. Set credentials (never stored in scripts or config files)
-export PGPASSWORD=your_password          # Linux / macOS
-set PGPASSWORD=your_password             # Windows
+# Start dev server (debug mode)
+python app.py
 
-# 2. Preview layers in the database
-gis-codegen --list-layers
+# Regenerate dashboard
+python generate_dashboard.py
 
-# 3. Generate a PyQGIS script
-gis-codegen --platform pyqgis -o load_layers.py
-
-# 4. Generate an ArcPy script with a buffer operation
-gis-codegen --platform arcpy --op buffer -o analysis.py
-
-# 5. Generate a QGIS project file (open directly in QGIS)
-gis-codegen --platform qgs -o project.qgs
-
-# 6. Generate an ArcGIS Python Toolbox
-gis-codegen --platform pyt -o loader.pyt
-
-# 7. Generate a Kepler.gl web map
-gis-codegen --platform kepler -o kepler_map.py
-python kepler_map.py                     # -> kepler_map.html
+# Check database
+sqlite3 02_WORKING/04_SQL_DATABASE/KENSINGTON_PROD.sqlite ".tables"
 ```
 
 ---
 
-## Web UI
+## 📝 Git History
 
-A browser-based form that connects to PostGIS, extracts the schema, and downloads
-the generated file — no command line required.
-
-```bash
-pip install -e ".[server]"
-gis-ui                                   # opens http://localhost:5000
 ```
-
-Fill in your connection details, choose a platform, and click **Connect & Generate**.
-The script or project file is returned as a download. The password is never stored.
-
----
-
-## Environment variables
-
-| Variable | Default | Description |
-|---|---|---|
-| `PGPASSWORD` | *(required)* | Database password — never stored elsewhere |
-| `PGHOST` | `localhost` | Database host |
-| `PGPORT` | `5432` | Database port |
-| `PGDATABASE` | `my_gis_db` | Database name |
-| `PGUSER` | `postgres` | Database user |
-
----
-
-## Config file  (`gis_codegen.toml`)
-
-Place in the project root (or pass with `--config`). CLI flags override it.
-
-```toml
-[database]
-host   = "localhost"
-port   = 5432
-dbname = "my_gis_db"
-user   = "postgres"
-# password = ...   # prefer PGPASSWORD env var
-
-[defaults]
-platform      = "pyqgis"
-schema_filter = "public"
-no_row_counts = false
+d721e27 - Add Flask web interface with interactive mapping and exports
+e52dfdf - Phase 4: BI dashboard generation complete
+d4ebfa5 - Test analytical views: 6 SQL views created
+364dc42 - Test SQLite migration: 75 tables, 13.8M records
+39bb6be - Test reprojection: 75 shapefiles transformed to EPSG:2952
 ```
 
 ---
 
-## `gis-codegen` reference
+## 📄 License
 
-```
-gis-codegen [connection] [extraction] [generation]
-
-Connection (override config and env vars):
-  --host HOST         Database host
-  --port PORT         Database port
-  --dbname DBNAME     Database name
-  --user USER         Database user
-  --config FILE       TOML config file path
-
-Extraction:
-  --list-layers       Print layer table and exit
-  --save-schema FILE  Save schema JSON and exit
-  --no-row-counts     Skip row count queries (faster)
-  --schema-filter S   Only include layers in schema S
-
-Generation:
-  --platform          pyqgis | arcpy | folium | kepler | deck | export | qgs | pyt
-  --op OPERATION      Add an operation block (repeatable; ignored for qgs/pyt)
-  --layer SCHEMA.TABLE  Restrict to one layer (repeatable)
-  -o / --output FILE  Write to file (default: stdout)
-```
+MIT License - See [LICENSE](LICENSE)
 
 ---
 
-## `gis-catalogue` reference
+## 🤝 Contributing
 
-```
-gis-catalogue --input catalogue.xlsx [options]
-
-Required:
-  -i / --input FILE       Path to catalogue .xlsx file
-
-Optional:
-  -o / --output-dir DIR   Output directory (default: ./maps/)
-  -p / --platform         pyqgis | arcpy (default: pyqgis)
-  --host / --port / --dbname / --user
-  --schema FILE           Schema JSON from gis-codegen --save-schema (offline mode)
-  --op OPERATION          Add an operation block to every script (repeatable)
-  --list                  Preview filtered maps without writing files
-```
-
-Inclusion rules: rows where `status` is `have` or `partial`
-**and** `spatial_layer_type` contains `Vector`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ---
 
-## Operations (`--op`)
+## 👤 Author
 
-Applies to `pyqgis` and `arcpy` platforms only.
-
-### General (10)
-
-| Value | PyQGIS | ArcPy |
-|---|---|---|
-| `reproject` | `native:reprojectlayer` | `management.Project` |
-| `export` | `QgsVectorFileWriter` | `conversion.FeatureClassToShapefile` |
-| `buffer` | `native:buffer` | `analysis.Buffer` |
-| `clip` | `native:clip` | `analysis.Clip` |
-| `select` | `selectByExpression` | `SelectLayerByAttribute` |
-| `dissolve` | `native:dissolve` | `management.Dissolve` |
-| `centroid` | `native:centroids` | `management.FeatureToPoint` |
-| `field_calc` | `native:fieldcalculator` | `management.CalculateField` |
-| `spatial_join` | `joinattributesbylocation` | `analysis.SpatialJoin` |
-| `intersect` | `native:intersection` | `analysis.Intersect` |
-
-### 3D massing (5)
-
-| Value | Description |
-|---|---|
-| `extrude` | Data-driven height extrusion renderer |
-| `z_stats` | Min/max/mean Z vertex statistics |
-| `floor_ceiling` | Extrude from `base_height` to `roof_height` field |
-| `volume` | Approximate volume = footprint area × height |
-| `scene_layer` | Export 3D layer package (.slpk / 3D tiles) |
+**Liam** - GIS Pipeline Developer
+[@yunglele98](https://github.com/yunglele98)
 
 ---
 
-## Development
-
-```bash
-# Install dev dependencies
-pip install -e ".[dev,server]"
-
-# Run unit tests (no DB or Docker required)
-python -m pytest tests/ -m "not integration" -v --cov=gis_codegen --cov-report=term-missing
-
-# Run PostGIS integration tests (requires Docker)
-pip install -e ".[integration]"
-python -m pytest tests/test_integration.py -v -m integration
-
-# Generate the PDF user guide
-python make_pdf.py
-```
-
-### Test suite
-
-| File | Tests | What it covers |
-|---|---|---|
-| `test_generator.py` | 173 | `safe_var`, type maps, 15 op blocks × 2 platforms, 8 generators incl. QGS/PYT |
-| `test_catalogue.py` | 108 | Load/filter, 10 renderer blocks, symbology dispatch, both generators |
-| `test_extractor.py` | 34 | `fetch_columns`, `fetch_primary_keys`, `extract_schema` |
-| `test_app.py` | 11 | Flask routes, form rendering, file download, error handling |
-| `test_integration.py` | 19 | Live PostGIS container via testcontainers (requires Docker) |
-| **Total** | **345** | |
-
-Unit tests (all except `test_integration.py`) run in under 2 seconds with no database required.
-
----
-
-## Project layout
-
-```
-src/gis_codegen/
-    __init__.py       Public API: connect, extract_schema, generate_*
-    extractor.py      PostGIS metadata queries
-    generator.py      Code generation (PyQGIS, ArcPy, Folium, Kepler, pydeck, QGS, PYT)
-    catalogue.py      Excel-driven per-map code generation
-    cli.py            gis-codegen CLI entry point
-    app.py            Flask web UI (gis-ui entry point)
-tests/
-    conftest.py
-    test_generator.py
-    test_catalogue.py
-    test_extractor.py
-    test_app.py
-    test_integration.py
-.github/workflows/
-    ci.yml            Unit + integration CI jobs
-make_pdf.py           Generates GIS_Script_Generator_User_Guide.pdf
-gis_codegen.toml      Example config file
-```
+**Status:** Production Ready ✅ | **Last Updated:** 2026-02-28
