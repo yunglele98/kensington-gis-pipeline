@@ -1,0 +1,79 @@
+﻿C:\GDB\01_Administrative_Boundaries\Census_Tracts_WGS84\Secteurs de recensement.shp
+C:\GDB\01_Administrative_Boundaries\Dissemination_Areas_Kensington\Aires de diffusion_Kensington_Chinatown.shp
+C:\GDB\01_Administrative_Boundaries\Dissemination_Areas_WGS84\Aires de diffusion.shp
+C:\GDB\01_Administrative_Boundaries\KENSINGTON_CHINATOWN_AOI\Kensington-Chinatown.shp
+C:\GDB\01_Administrative_Boundaries\KENSINGTON_MARKET_AOI\Kensington Market.shp
+C:\GDB\02_Basemap_Topography\3D_Massing_2025_EPSG4326\3DMassingShapefile_2025_WGS84.shp
+C:\GDB\02_Basemap_Topography\BUILDINGS\gis_osm_buildings_a_free_1.shp
+C:\GDB\02_Basemap_Topography\Buildings_General\Bâtiments.shp
+C:\GDB\02_Basemap_Topography\Building_Outlines_EPSG4326\Building Outlines - 4326.shp
+C:\GDB\02_Basemap_Topography\Edge_of_Roadway_EPSG2952\Edge of Roadway - 2952.shp
+C:\GDB\02_Basemap_Topography\Edge_of_Road_WGS84\TOPO_EDGE_OF_ROAD_WGS84.shp
+C:\GDB\02_Basemap_Topography\RAILWAYS\gis_osm_railways_free_1.shp
+C:\GDB\02_Basemap_Topography\ROADS\gis_osm_roads_free_1.shp
+C:\GDB\02_Basemap_Topography\Road_Network\Réseau routier.shp
+C:\GDB\02_Basemap_Topography\Sidewalks_EPSG2952\Sidewalks - 2952.shp
+C:\GDB\02_Basemap_Topography\Signage\Signalisation.shp
+C:\GDB\02_Basemap_Topography\TOPO_POLES\TOPO_POLES_WGS84.shp
+C:\GDB\02_Basemap_Topography\TOPO_SIDEWALK\TOPO_SIDEWALK_WGS84.shp
+C:\GDB\02_Basemap_Topography\WATER\gis_osm_water_a_free_1.shp
+C:\GDB\02_Basemap_Topography\WATERWAYS\gis_osm_waterways_free_1.shp
+C:\GDB\03_Environmental\Canopy_2018\Canopée_2018.shp
+C:\GDB\03_Environmental\Canopy_Kensington\Canopée_Kensington-Chinatown.shp
+C:\GDB\03_Environmental\Green Streets Map - 2952\Green Streets Map - 2952.shp
+C:\GDB\03_Environmental\GREEN_SPACES_4326\Green Spaces - 4326.shp
+C:\GDB\03_Environmental\LAND_COVER\Land cover_2018.shp
+C:\GDB\03_Environmental\NATURAL\gis_osm_natural_a_free_1.shp
+C:\GDB\03_Environmental\NATURAL\gis_osm_natural_free_1.shp
+C:\GDB\03_Environmental\Natural_Heritage_Area_WGS84\NATURAL_HERITAGE_AREA_WGS84.shp
+C:\GDB\03_Environmental\Natural_Heritage_Line_WGS84\NATURAL_HERITAGE_LINE_WGS84.shp
+C:\GDB\03_Environmental\Street Tree Data - 2952\Street Tree Data - 2952.shp
+C:\GDB\03_Environmental\Street_Trees_EPSG4326\Street Tree Data - 4326.shp
+C:\GDB\03_Environmental\TOPO_TREE\TCDSB - Schools - 4326.shp
+C:\GDB\03_Environmental\TOPO_TREE\TOPO_TREE_WGS84.shp
+C:\GDB\04_Infrastructure_Transportation\Bicycle Parking Map Data - 2952\Bicycle Parking Map Data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\Bicycle Shops Data - 2952\Bicycle Shops Data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\CYCLING_NETWORK\cycling-network - 4326.shp
+C:\GDB\04_Infrastructure_Transportation\On-Street Permit Parking Area Map Data - 2952\On-Street Permit Parking Area Map Data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\Parking Lot - 2952\Parking Lot - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\Pedestrian Network Data - 2952\Pedestrian Network Data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\STATIONNEMENTS\Stationnements.shp
+C:\GDB\04_Infrastructure_Transportation\Street furniture-Bicycle parking data - 2952\Street furniture-Bicycle parking data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\TRAFFIC\gis_osm_traffic_a_free_1.shp
+C:\GDB\04_Infrastructure_Transportation\TRAFFIC\gis_osm_traffic_free_1.shp
+C:\GDB\04_Infrastructure_Transportation\Transit shelter data - 2952\Transit shelter data - 2952.shp
+C:\GDB\04_Infrastructure_Transportation\TRANSPORT\gis_osm_transport_a_free_1.shp
+C:\GDB\04_Infrastructure_Transportation\TRANSPORT\gis_osm_transport_free_1.shp
+C:\GDB\04_Infrastructure_Transportation\TRANSPORT\Stations transport.shp
+C:\GDB\05_Planning_Zoning_Heritage\Business Improvement Areas Data - 2952\Business Improvement Areas Data - 2952.shp
+C:\GDB\05_Planning_Zoning_Heritage\Cadastral_Parcels\Parcelles cadastrales.shp
+C:\GDB\05_Planning_Zoning_Heritage\Heritage Conservation Districts Data(2022)\HCDQ42025_OpenData.shp
+C:\GDB\05_Planning_Zoning_Heritage\Heritage Formerly Listed Properties\Heritage_Formerly_Listed_Properties_20250703.shp
+C:\GDB\05_Planning_Zoning_Heritage\Heritage Register Data\HRAPQ42025_OpenData._20251223.shp
+C:\GDB\05_Planning_Zoning_Heritage\Heritage Register Data(2022)\Heritage_Register_Address_Points_WGS84.shp
+C:\GDB\05_Planning_Zoning_Heritage\HERITAGE_REGISTER_ADDRESS_POINTS\Heritage_Register_Address_Points_WGS84.shp
+C:\GDB\05_Planning_Zoning_Heritage\LANDUSE\gis_osm_landuse_a_free_1.shp
+C:\GDB\05_Planning_Zoning_Heritage\Land_Use_OSM\Utilisation du sol_OSM.shp
+C:\GDB\05_Planning_Zoning_Heritage\PROPERTY_BOUNDARIES\PROPERTY_BOUNDARIES_WGS84.shp
+C:\GDB\05_Planning_Zoning_Heritage\solarto-map - 2952\solarto-map - 2952.shp
+C:\GDB\05_Planning_Zoning_Heritage\Toronto_Zoning\Toronto_Zoning.shp
+C:\GDB\05_Planning_Zoning_Heritage\ZONING_HEIGHT\ZONING_HEIGHT.shp
+C:\GDB\05_Planning_Zoning_Heritage\ZONING_LOT_COVERAGE\ZONING_LOT_COVERAGE.shp
+C:\GDB\05_Planning_Zoning_Heritage\ZONING_POLICY_AREA\ZONING_POLICY_AREA.shp
+C:\GDB\05_Planning_Zoning_Heritage\ZONING_ZONE_CATAGORIES\ZONING_ZONE_CATAGORIES.shp
+C:\GDB\05_Planning_Zoning_Heritage\ZONING_ZONE_CATAGORIES (1)\ZONING_ZONE_CATAGORIES.shp
+C:\GDB\06_SocioEconomic_Housing\Community_Housing_EPSG4326\Community Housing Data - 4326.shp
+C:\GDB\06_SocioEconomic_Housing\Health Services - 2952\Health Services - 2952.shp
+C:\GDB\06_SocioEconomic_Housing\PLACES\gis_osm_places_a_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\PLACES\gis_osm_places_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\POFW\gis_osm_pofw_a_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\POFW\gis_osm_pofw_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\POIS\gis_osm_pois_a_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\POIS\gis_osm_pois_free_1.shp
+C:\GDB\06_SocioEconomic_Housing\Residential_Areas\Résidentiel.shp
+C:\GDB\06_SocioEconomic_Housing\Residential_Buildings\Résidentiel_Bât.shp
+C:\GDB\06_SocioEconomic_Housing\School locations-all types data - 2952\School locations-all types data - 2952.shp
+C:\GDB\06_SocioEconomic_Housing\School_Locations_EPSG4326\School locations-all types data - 4326.shp
+C:\GDB\07_Commercial_Economy\COMMERCIAL\Commercial1.shp
+C:\GDB\07_Commercial_Economy\Commercial_Buildings\Commercial_bât.shp
+C:\GDB\07_Commercial_Economy\Commercial_Utilities\UTLS_Commerciale.shp
